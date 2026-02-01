@@ -1,12 +1,16 @@
 <script setup>
 import { ref } from 'vue'
 import BoardList from './components/BoardList.vue'
+import BoardWrite from './components/BoardWrite.vue'
 
-const postsList = ref([
-  { id: 1, title: '첫 번째 게시글', author: '관리자' },
-  { id: 2, title: '두 번째 게시글', author: '코딩초보' },
-  { id: 3, title: '세 번째 게시글', author: '개발자' }
-])
+// 현재 화면 상태 list: 게시글 목록, write: 게시글 작성
+const currentView = ref('list') // 'list' or 'write'
+const postsList = ref([])
+
+const handlePostSaved = () => {
+  currentView.value = 'list'
+  // todo: 게시글 목록 새로고침 함수 실행
+}
 </script>
 
 <template>
@@ -15,9 +19,16 @@ const postsList = ref([
         <h1>게시판</h1>
       </header>
 
-      <main>
+      <div v-if="currentView === 'list'" class="list-view">
+        <button @click="currentView = 'write'" class="btn-write">글 작성</button>
         <BoardList :posts="postsList" />
-      </main>
+      </div>
+
+      <BoardWrite
+        v-if="currentView === 'write'"
+        @saved="handlePostSaved"
+        @cancel="currentView = 'list'"
+      />
   </div>
 </template>
 

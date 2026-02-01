@@ -1,5 +1,21 @@
 <script setup>
-  defineProps(['posts'])
+  import { ref, onMounted } from 'vue';
+  import axios from 'axios';
+
+  const posts = ref([])
+
+  const fetchPosts = async () => {
+    try {
+      const res = await axios.get('http://localhost:8080/api/posts/list');
+      posts.value = res.data;
+    } catch (error) {
+      console.error('게시글을 불러오는 중 오류가 발생했습니다!', error);
+    }
+  }
+
+  onMounted(() => {
+    fetchPosts();
+  })
 </script>
 
 <template>
