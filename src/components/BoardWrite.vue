@@ -1,8 +1,10 @@
 <script setup>
   import { ref } from 'vue';
+  import { useRouter } from 'vue-router';
   import axios from 'axios';
   // 부모에게 saved, cancel 이벤트를 전달할 emit 함수 정의
   const emit = defineEmits(['saved', 'cancel']);
+  const router = useRouter();
   // 게시글 데이터 초기값 설정
   const post = ref({
     title: '',
@@ -26,13 +28,19 @@
   <div class="write-container">
     <h2>게시글 작성</h2>
     <div class="form-group">
-      <input v-model="post.title" placeholder="제목을 입력하세요." />
-      <input v-model="post.author" placeholder="작성자" />
-      <input v-model="post.content" placeholder="내용을 입력하세요." />
+      <div class="allinput-area">
+        <div class="input-area">
+          <input v-model="post.title" placeholder="제목을 입력하세요." />
+          <input v-model="post.author" placeholder="작성자" />
+        </div>
+        <div class="textarea-area">
+          <textarea v-model="post.content" placeholder="내용을 입력하세요."></textarea>
+        </div>
+      </div>
     </div>
     <div class="buttons">
       <button @click="submitPost" class="btn-save">저장</button>
-      <button @click="$emit('cancel')" class="btn-cancel">취소</button>
+      <button @click="router.push('/'), emit('cancel')" class="btn-cancel">취소</button>
     </div>
   </div>
 </template>
@@ -42,6 +50,17 @@
     padding: 20px;
     border: 1px solid #ddd;
     border-radius: 8px;
+  }
+
+  .allinput-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .input-area {
+    display: flex;
+    gap: 10px;
   }
 </style>
 
